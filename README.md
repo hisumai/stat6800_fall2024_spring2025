@@ -1,5 +1,6 @@
 # STAT6800_Fall2024_Spring2025
 
+Hello world! I'm using Git!
 
 
 ## Getting started

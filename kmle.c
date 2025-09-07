@@ -6,14 +6,14 @@
 /*
 
    To compile: use the following commands.
-   
-gcc -c data_IO.c -Wall -Wextra -pedantic -std=c17 -lm -lgsl -lgslcblas -O3
-gcc -c nelder_mead_min_MLE3D.c -Wall -Wextra -pedantic -std=c17 -lm -O3
-gcc -c Kumaraswamy.c -Wall -Wextra -pedantic -std=c17 -lm -O3
-gcc -c as241.c -Wall -Wextra -pedantic -std=c17 -lm -O3
-gcc -c findKswamyGaussCopula3DNMM_v1.c -Wall -Wextra -pedantic -std=c17 -lm -O3
 
-gcc -o kmle kmle.c data_IO.o Kumaraswamy.o as241.o nelder_mead_min_MLE3D.o findKswamyGaussCopula3DNMM_v1.o -Wall -Wextra -pedantic -std=c17 -lm -lgsl -lgslcblas -O3
+   gcc -c data_IO.c -Wall -Wextra -pedantic -std=c17 -lm -lgsl -lgslcblas -O3
+   gcc -c nelder_mead_min_MLE3D.c -Wall -Wextra -pedantic -std=c17 -lm -O3
+   gcc -c Kumaraswamy.c -Wall -Wextra -pedantic -std=c17 -lm -O3
+   gcc -c as241.c -Wall -Wextra -pedantic -std=c17 -lm -O3
+   gcc -c findKswamyGaussCopula3DNMM_v1.c -Wall -Wextra -pedantic -std=c17 -lm -O3
+
+   gcc -o kmle kmle.c data_IO.o Kumaraswamy.o as241.o nelder_mead_min_MLE3D.o findKswamyGaussCopula3DNMM_v1.o -Wall -Wextra -pedantic -std=c17 -lm -lgsl -lgslcblas -O3
 
 
 
@@ -69,7 +69,7 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 /* Function to find K-means cluster/component size from K-means Clustering Indicator file.*/
 void find_kmeans_comp_size(char *str, int *arr, int n){
 	char file_out_1[MAX_LINE_LENGTH];
-	update_filename(str,"_cluster","Kmeans_cluster_freq_C_io.out",file_out_1);
+	update_filename(str,"_cluster","Kmeans_cluster_freq_C.out",file_out_1);
 
 	FILE *fp = fopen(str,"r"), *fp1 = fopen(file_out_1,"w");
 	if (!fp){
@@ -191,8 +191,8 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 
 		printf("Initial Parameter Values Extracted from Input File <%s>\n",str);
 		printVector(par1,col_par);
-		save_file_1D_data("Initial_Pars_Vector_file_Kmeans_MLE_io.out", (void *) par1, col_par, 'd');
-		printf("Initial Parameter Values Extracted from Input File is saved in file <%s>\n","Initial_Pars_Vector_file_Kmeans_MLE_io.out");
+		save_file_1D_data("Initial_Pars_Vector_file_Kmeans_MLE.out", (void *) par1, col_par, 'd');
+		printf("Initial Parameter Values Extracted from Input File is saved in file <%s>\n","Initial_Pars_Vector_file_Kmeans_MLE.out");
 
 		srand(time(NULL));
 
@@ -226,16 +226,16 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 	void find_MLE_kmeans_group(char *str2, double **data, double **data_partition, int *r_data, int *c_data, int *index, int *n_index, double **par, int *col_par, double **init_par){
 
 		char file_out_1[MAX_LINE_LENGTH],res[1024],res1[12];
-		
+
 		int num_size=0;
 
 		for (int i = 0 ;i<(*n_index);i++){
 			printf("*********************** At the Beginning Index[%d]=%d\n",i,index[i]);
-			
+
 			extract_kmeans_partition(str2, data, data_partition, r_data, c_data, &i, index[i]);
 
 			printf("K-means Partition Data of Component = %d\n",(i+1));
-			
+
 			printf("First few rows of K-means Data Partition of Component = %d\n",(i+1));
 			printMatrix(data_partition, &index[i], 10,c_data,0);
 			printf("Last few rows of K-means Data Partition of Component = %d\n",(i+1));
@@ -247,7 +247,7 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 			strcpy(file_out_1,"");
 			strcpy(res1,"");
 			//strcpy(res,"./");
-			update_filename(str2,"_cluster","Kmeans_partition_data_component_io",file_out_1);
+			update_filename(str2,"_cluster","Kmeans_partition_data_component",file_out_1);
 			strcat(res,file_out_1);
 			snprintf(res1,sizeof(res1),"%d",(i+1));
 			strcat(res,res1);
@@ -258,7 +258,7 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 			save_file_dbl_2D_data(file_out_1, data_partition, &index[i], c_data);
 
 			printf("Kmeans Partition Data of Component (%d) saved to file <%s>\n",i+1,file_out_1);
-			
+
 			num_size=index[i];
 			double **data_sub;
 			MAKE_MATRIX(data_sub,*c_data,num_size);
@@ -271,9 +271,9 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 			//printMatrix(data_sub, c_data,*c_data,&num_size,0);
 			//printf("\n");		
 			printf("%d  %d\n",num_size,*c_data);
-			
+
 			MLEKswamyGaussCopula3D(data_sub, num_size, *c_data, (unsigned int)num_size, par[i], init_par[i]); // Using updated MLE C code in <findKswamyGaussCopula3DNMM_v1.c> by Prof. Maitra on Aug 18, 2025, using NM C-version of R-optim.
-			
+
 			init_2D_array(data_partition, r_data, c_data); // init_2D_array() defined in <dataIO.h>
 			FREE_MATRIX(data_sub);
 		}
@@ -390,9 +390,9 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 
 
 			//kmeans_file="Kmeans_Pars_Values.out";
-			char *kmeans_file_1="Kmeans_Pars_Values_io.out";
+			char *kmeans_file_1="Kmeans_Pars_Values.out";
 			//            init_file="Kmeans_Pi_values.out";
-			char *init_file_1 = "Kmeans_Pi_values_io.out";
+			char *init_file_1 = "Kmeans_Pi_values.out";
 			char res1[500],res2[500];
 			update_filename(kmeans_file,"_cluster",init_file_1,res1);
 			update_filename(kmeans_file,"_cluster",kmeans_file_1,res2);
@@ -408,7 +408,7 @@ void extract_init_pars_value_file(char *str,double **par,int *n_index,int *col_p
 			printf("Final Parameter Values from Joint MLE of K-means Components saved to file <%s>\n",res2);
 
 			strcpy(res2,"");
-			update_filename(kmeans_file,"_cluster","Kmeans_Initial_Pars_Values_io.out",res2);
+			update_filename(kmeans_file,"_cluster","Kmeans_Initial_Pars_Values.out",res2);
 			save_file_dbl_2D_data(res2, init_par, &n_comp, &n_pam);
 			printf("Initial Parameter Values from Joint MLE of K-means Components saved to file <%s>\n",res2);
 

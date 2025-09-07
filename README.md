@@ -29,6 +29,17 @@ $ make
 $ make clean
 ```
 
+**On compilation, ignore the following types of warnings.**
+
+`warning: unused parameter ‘p’ [-Wunused-parameter]`
+
+`warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]`
+
+`warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]`
+
+
+
+
 ## Usage
 
 ### Step-1: First run K-means Clustering Algorithm.

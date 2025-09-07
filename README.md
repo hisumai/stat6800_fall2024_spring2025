@@ -145,9 +145,9 @@ Following is the output generated in the case of random initialization process f
 
 3. Complete the Random Initialization Process for initializaing EM, by reducing number of repetitions and tolerances.
 
-4. Alternatively, also attempt 2kmeans or 3kmeans, and from there choose(L,k), where L = 2k or 3k, and those components will serve as entry points for random initialization process of EM. Then, run the EM for short-run for 10 iterations, and irrespective whether it has converged or not, note down the observed data llhood and \pi_g values. Finally, select the top \pi_g components to serve as initial values for EM.
+4. Alternatively, also attempt 2kmeans or 3kmeans, and from there choose(L,k), where L = 2k or 3k, and those components will serve as entry points for random initialization process of EM. Then, run the EM for short-run for 10 iterations, and irrespective whether it has converged or not, note down the observed data llhood and \pi_g values. Finally, select the top K \pi_g components to serve as initial values for EM.
 
-
+5. And another way of initialization of EM: Use the Kmeans MLE estimates and use the L-Kmeans (L=2K or 3K) \pi_g or use \pi_g = 1/L, and, run those through EM for 1 to 2 or 10 iterations, and then, select the top K \pi_g values to select the components for the final EM algorithm.
 
 
 <!-- ## Contributing

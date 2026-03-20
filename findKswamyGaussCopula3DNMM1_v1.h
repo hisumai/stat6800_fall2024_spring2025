@@ -1,10 +1,12 @@
 #ifndef _FINDKSWAMYGAUSSCOPULA3D_H
 #define _FINDKSWAMYGAUSSCOPULA3D_H
 
-#include "Kumaraswamy.h"
-#include "array_MLE3D.h"
-#include "as241.h"
-#include "nelder_mead_min_MLE3D.h"
+#include "Kumaraswamy_sep25.h"
+#include "array_sep25.h"
+#include "as241_sep25.h"
+#include "image_quantization.h"
+#include "nelder_mead_min_sep25.h"
+#include "util_sep25.h"
 
 typedef struct real1Ddata {
   int n;
@@ -31,8 +33,13 @@ double negllhdKswamyGaussCopula3D(int p, double *theta, void *ext);
 
 void MLEKumaraswamy1D(double *X, unsigned int n, double init[]);
 
-void initMLEKswamyGaussCopula3D(double **X, unsigned int n, double init[]);
+void initMLEKswamyGaussCopula3D(double **X, unsigned int n, double init[],
+                                unsigned int method);
 
-void MLEKswamyGaussCopula3D(double **X, int nrow, int ncol, unsigned int n, double init[], double res[]);
+void MLEKswamyGaussCopula3D(double **X, unsigned int n, double init[]);
+
+double **findMLEGCK3D(VecImg v, QuantImg imkmcq, SIZE_T ncolors);
+
+void MLEKswamyGaussCopula3D_v1(double **X, unsigned int n, double init[], double res[]);
 
 #endif /*_FINDKSWAMYGAUSSCOPULA3D_H */

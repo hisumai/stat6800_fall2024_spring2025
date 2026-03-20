@@ -20,10 +20,13 @@
 #include <string.h>
 #include <time.h>
 #include <sys/time.h>
-//#include"nelder_mead_min.h"
+//#include "nelder_mead_min.h"
 #include <gsl/gsl_statistics_double.h>
 #include <gsl/gsl_statistics_int.h>
 #include <gsl/gsl_errno.h>
 //#include "nelder_mead_new.h"
-
+//#include "nelder_mead_min_MLE3D.h"
+#include "nelder_mead_min_sep25.h"
+#include <png.h>
+#include "array_sep25.h"
 #endif

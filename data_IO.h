@@ -116,6 +116,7 @@ void extract_col(double **data, int r, int c, double *res, int res_size, int num
 
  void printVector_value(double *arr,int *size);
 
+ int contains_K_number(const char *str);
 
 #endif
 

@@ -2,10 +2,10 @@
 #include<stdlib.h>
 #include<math.h>
 #include<string.h>
-#include"array.h"
+#include"array_sep25.h"
 #define big 1e+140
 
-void nelder_mead_min_1(int n, double *Bvec, double *X, double *Fmin,
+void nelder_mead_min_2(int n, double *Bvec, double *X, double *Fmin,
 		     double (*fminfn)(int, double *, void *), 
 		     int *fail, double abstol, 
                      double intol, void *ex, double alpha, double bet, 

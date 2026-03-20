@@ -181,6 +181,11 @@ void createMatrix_file(const char* file_path, double **arr, int *r, int *c){
     }
 
     void printMatrix(double **arr, int *nrow,int r, int *c, int tail){
+		if (!nrow || !c || *nrow<=0 || r<=0 || *c<=0){
+			fprintf(stderr,"Invalid Arguments to printMatrix function\n");
+			return;
+	} else {
+		if (r>(*nrow)) r = *nrow;
         if (!tail){
             for (int i = 0;i<(r);i++){
                 for (int j = 0;j<(*c);j++){
@@ -198,11 +203,17 @@ void createMatrix_file(const char* file_path, double **arr, int *r, int *c){
             }
         }
         return;
+	}
 
     }
 	
-	// For transposed data mxn (where m<=n), and m = columns of data, and n = rows of data.
+	// For transposed data mxn (where m<=n), and m = original columns of data, and n = original rows of data.
 	void printMatrix_col(double **arr, int r, int c, int ncol, int tail){
+		if (ncol<=0 || r<=0 || c<=0){
+			fprintf(stderr,"Invalid Arguments to printMatrix_col function\n");
+			return;
+	} else {
+		if (c>ncol) ncol=c;
         if (!tail){
             for (int i = 0;i<(r);i++){
                 for (int j = 0;j<(c);j++){
@@ -220,6 +231,7 @@ void createMatrix_file(const char* file_path, double **arr, int *r, int *c){
             }
         }
         return;
+	}
 
     }
 	
@@ -852,7 +864,7 @@ void createMatrix_file(const char* file_path, double **arr, int *r, int *c){
                 // Concatenate the suffix
                 strcat(result, "_");
                 strcat(result, suffix);
-                printf("Resulting string: %s\n", result);
+                //printf("Resulting string: %s\n", result);
                 // Free the allocated memory
                 //free(extracted);
                 //extracted = NULL;
@@ -1076,6 +1088,41 @@ void createMatrix_file(const char* file_path, double **arr, int *r, int *c){
         return;
 
     }
+
+// Code to check for pattern "_K_<component-value>" in string (filenames). Updated on Oct 08, 2025.
+int contains_K_number(char *str) {
+    char *ptr = str;
+    while ((ptr = strstr(ptr, "_K_")) != NULL) {
+        // Found "_K_", now check if it's followed by a number >= 1
+        ptr += 3; // Move past "_K_"
+
+        if (*ptr == '\0') { // "_K_" is at the end of the string
+            return 0;
+        }
+
+        // Check if the character after "_K_" is a digit
+        if (!isdigit(*ptr)) {
+            ptr++; // Move to the next character and continue searching
+            continue;
+        }
+
+        // Check if the number is valid (e.g., not "0")
+        if (*ptr == '0' && (ptr[1] == '\0' || !isdigit(ptr[1]))) {
+            ptr++; // Move to the next character and continue searching
+            continue;
+        }
+
+        // Advance ptr while it's a digit
+        //char *num_start = ptr;
+        while (*ptr != '\0' && isdigit(*ptr)) {
+            ptr++;
+        }
+
+        // If we reached here, we found "_K_<number>" where number >= 1
+        return 1;
+    }
+    return 0; // Pattern not found
+}
 
 
 

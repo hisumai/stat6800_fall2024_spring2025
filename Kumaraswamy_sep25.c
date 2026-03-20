@@ -1,4 +1,4 @@
-#include "Kumaraswamy.h"
+#include "Kumaraswamy_sep25.h"
 #include <math.h>
 
 double qKumaraswamy(double p, double a, double b) {
@@ -37,4 +37,15 @@ double neglKumaraswamy(double *pars, double *X, unsigned int n) {
   } else {
     return -lKumaraswamy(n, X, pars[0], pars[1]);
   }
+}
+
+double Kumaraswamy_quantile(double q, double a, double b) {
+  if (MIN(a, b) <= 0)
+    return INFINITY;
+  else
+    return pow(1 - pow(1 - q, 1 / b), 1 / a);
+}
+
+double Kumaraswamy_logmoment(double a, double b, int m) {
+  return log(b) + lgamma(1 + m / a) + lgamma(b) - lgamma(1 + b + m / a);
 }

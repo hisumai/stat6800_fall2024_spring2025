@@ -20,7 +20,7 @@ This is a coursework project of the course STAT6800 at Iowa State University (IS
 $ make
 ```
 
-- _For removing object files and executables, use the following command._Both
+- _For removing object files and executables, use the following command._
 
 ```
 $ make clean

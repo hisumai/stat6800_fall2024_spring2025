@@ -1,21 +1,18 @@
-# Model-based Color Quantization Project_STAT6800_Fall2024_Fall2025
+# Model-based Color Quantization Project 
 
 
 ## Name
 Model-based color-quantization Project using Gaussian Copula Model with Kumaraswamy Distribution as Marginal Distribution. 
 
 ## Description
-This is a coursework project of the course STAT6800 at ISU, concerning building a computational model on quantizing color images based on the Gaussian Copula Model with Kumaraswamy Distribution as the Marginal distribution.
+This is a coursework project of the course STAT6800 at Iowa State University (ISU), from Fall 2024 to Spring 2026 term, concerning building a computational model on quantizing color images based on the Gaussian Copula Model with Kumaraswamy Distribution as the Marginal distribution.
 
 
 ## Installation
 
 - **Packages required: lm, lgsl, lgslcblas, lRmath, lpng.**
 
-- **Data files included here: data_RGB_snedecorMural.txt and snedecormural_v1_png_image_normalized.txt**
-[_Both are data files obtained from same image <SnedecorMural Image>; While the former was obtained via R commands, the latter was obtained via C code using libpng package]._
-
-- _For the time being, run the codes assuming K=16 components._
+- **Data files included here: Here, it means image files in .png format, such as "SnedecorMural.png", "Baboon.png", etc.**
 
 - **For installation or compilation, run the following command.**
 
@@ -42,100 +39,54 @@ $ make clean
 
 ## Usage
 
-### Step-1: First run K-means Clustering Algorithm.
+### Run the code using the following command.
 
 **Syntax**
 
-$./testkmeans_v1 -d ./\<data file name\> -k \<Number of Components strictly Positive Integer\>
-
-**Example**
-
-```
-./testkmeans_v1 -d ./data_RGB_snedecorMural.txt -k 16
-```
-
-**Output**
-
-The above code will generate three files:  
-1. one random seed named \<random.seed\>,  
-2. one file to denote cluster indicators <data_file_K_\<k value\>_cluster.out>,  
-3. and Kmeans cluster means <data_file_K_\<k value\>_K-cluster_means.out>
-
-
-### Step-2: Next run the Kmeans-MLE code.
-
-**Syntax**
-
-$ ./kmle -d <data file name> -k <data_file_cluster.out>
-
-**Example**
-
-```
-$ ./kmle -d ./data_RGB_snedecorMural.txt -k ./data_RGB_snedecorMural_cluster.out
-```
-
-**Output**
-
-This code will generate the following files:
-1. <data_file>_Kmeans_partition_data_component[1-16].out, [Separate data subset files for each component.] 
-2. <data_file>_Kmeans_Pars_Values.out [MLE estimates that will serve as input to EM],
-3. <data_file>_Kmeans_Pi_values.out [Will be an input to em regarding \pi_g input],
-4. <data_file>_Kmeans_Initial_Pars_Values.out [Initial values used to obtain Joint MLE for K components].
-
-
-### Step - 3: Run the EM algorithm either based on K-means MLE output, OR, based on Random initialization process.
-
-**Running EM algorithm based on K-means MLE output.**  
-
-**Syntax**
-
-$ ./em -d ./<data_file> -k <data_file_Kmeans_Pars_Values_io.out> -p <data_file_Kmeans_Pi_values.out>  
+$ ./mainPNGcq2 <imagefile.png> <Number of components "K">0 >  
 
 **Example:**  
 
 ```
-$ ./em -d ./data_RGB_snedecorMural.txt -k ./data_RGB_snedecorMural_Kmeans_Pars_Values.out -p ./data_RGB_snedecorMural_Kmeans_Pi_values.out
+$ ./mainPNGcq2 ./snedecormural.png 2  
 ```
 
 **Output**  
 
-The em code will generate the following output.  
+The above code will generate the following output.  
 
-1. data_RGB_snedecorMural_EM_Pars_result.out [Final estimates],  
-2. data_RGB_snedecorMural_EM_Prob_Matrix.out [Final pmat],  
-3. data_RGB_snedecorMural_EM_Prob_Component.out [Final \pi_g],  
-4. data_RGB_snedecorMural_EM_cluster_Indicators.out [Cluster Indicators based on Probability Matrix].  
+1. quantized_image.png based on k-means mle.
+2. quantized_image.png based on em results.
+3. <imagename>_EM_Pars_result.out [Final EM estimates],  
+4. <imagename>_EM_Prob_Matrix.out [Final pmat],  
+5. <imagename>_EM_Prob_Component.out [Final \pi_g],  
+6. <imagename>_EM_cluster_Indicators.out [Cluster Indicators based on EM results].
+7. k-means-mle pars.out
+8. k-means-pi.out 
 
+### For debugging purposes for memory leak or any other error using valgrind or using gdb, use the following.
+
+**Example:**  
+
+```
+$ ./mainPNGcq2g ./snedecormural.png 2  
+```
 
 **Running EM algorithm based on Random Initialization Process.**  
 
-**Syntax**  
+Even though, in this updated version of code, the random Initialization EM is coded in source file, it is not called from ```main``` function. To initial random initialize EM, call the function ```getInitialValues``` from the main function, with the appropriate prarameters.
 
-$ ./em -d ./<data_file>  
-
-**Example**
-
-```
-$ ./em -d ./data_RGB_snedecorMural.txt
-```
-
-**Output**  
-
-Following is the output generated in the case of random initialization process for EM.  
-
-1. <data_file>_EM_Pars_result.out [Final estimates],  
-2. <data_file>_EM_Prob_Matrix.out [Final pmat],  
-3. <data_file>_EM_Prob_Component.out [Final \pi_g],  
-4. <data_file>_EM_cluster_Indicators.out [Cluster Indicators based on Probability Matrix],
-5. <data_file>_EM_Initial_Pars_result.out [Initial parameter values for use in final EM obtained through Random Initialization Process], 
-6. <data_file>_EM_Initial_Prob_Component.out [Initial Component Probability vector to use in Final EM obtained through Random Initialization Process].  
 
 
 ## Issues
 
 **Problems with EM execution.**
 
-1. In the first case with initialization from Kmeans MLE, in case of snedecorMural Image, some \pi_g = 0 right from Iteration=1.  
+1. The VIF of quantized image from EM is LESS than that from K-means MLE, and the difference increases with increasing values of $K$ components.
+
+2. The Computation time of EM signficantly increases with image size and with increasing $K$ components.
+
+<!-- 1. In the first case with initialization from Kmeans MLE, in case of snedecorMural Image, some \pi_g = 0 right from Iteration=1.  
 
 2. In the case of Baboon Image, based on Initialization from Kmeans MLE, for g=1, \pi_g = 0, from iteration 20 onwards, and prior to that, very close to ZERO, from iteration 1 to iteration 19.  
 3. With constraint marginal parameter spaces from 1 to 5 or 6, the VIF score obtained from EM results weren't that good as was the case after K-means MLE, in the case of snedecorMural Image.
@@ -145,12 +96,15 @@ Following is the output generated in the case of random initialization process f
 
 **Problems with Kmeans MLE execution.**
 
-1. VIF obtained from Kmeans MLE estimates in the case of Baboon Image, is not close to the VIF obtained from Means of Kmeans Clustering algorithm, where Kmeans MLE had no constraints on the upper bound of marginal parameter space. Such was not the case, in the case of Snedecor Mural Image.  
+1. VIF obtained from Kmeans MLE estimates in the case of Baboon Image, is not close to the VIF obtained from Means of Kmeans Clustering algorithm, where Kmeans MLE had no constraints on the upper bound of marginal parameter space. Such was not the case, in the case of Snedecor Mural Image.  -->
 
 
 ## ToDo List.
 
-1. Modify Kmeans MLE by adding constraint for getting parameter estimates from symmetric marginal distribution.  
+1. Apply the Symmetric constraints on parameters during the maximization step of complete data log-likelihood in EM. Symmetric constraints can be of the form of the difference in the method of moments of the marginal distribution.
+
+
+<!-- 1. Modify Kmeans MLE by adding constraint for getting parameter estimates from symmetric marginal distribution.  
 
 2. Simplify the Objective function called by Nelder-Mead function to reduce the computation time.
 
@@ -158,7 +112,7 @@ Following is the output generated in the case of random initialization process f
 
 4. Alternatively, also attempt 2kmeans or 3kmeans, and from there choose(L,k), where L = 2k or 3k, and those components will serve as entry points for random initialization process of EM. Then, run the EM for short-run for 10 iterations, and irrespective whether it has converged or not, note down the observed data llhood and \pi_g values. Finally, select the top K \pi_g components to serve as initial values for EM.
 
-5. And another way of initialization of EM: Use the Kmeans MLE estimates and use the L-Kmeans (L=2K or 3K) \pi_g or use \pi_g = 1/L, and, run those through EM for 1 to 2 or 10 iterations, and then, select the top K \pi_g values to select the components for the final EM algorithm.
+5. And another way of initialization of EM: Use the Kmeans MLE estimates and use the L-Kmeans (L=2K or 3K) \pi_g or use \pi_g = 1/L, and, run those through EM for 1 to 2 or 10 iterations, and then, select the top K \pi_g values to select the components for the final EM algorithm. -->
 
 
 <!-- ## Contributing
@@ -178,4 +132,4 @@ Samipan Majumder and Dr. Ranjan Maitra.
 
 
 ## Project status
-Development in-progress as on Sep 7, 2025.
+Latest update as on May 20, 2026.
